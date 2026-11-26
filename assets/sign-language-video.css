@@ -1,29 +1,96 @@
-/* Keep the native sign-language player reachable and touch-draggable. */
-[data-sign-language-player] {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  z-index: 59 !important;
-  max-width: calc(100vw - 2rem) !important;
+/* Reserve separate space for the lesson, signer and reader controls. */
+#sign-video-area:empty { display: none; }
+.reader-contents-shortcut {
+  position: fixed;
+  inset: .5rem auto auto .5rem;
+  transform: translateY(-160%);
+  z-index: 100;
+  padding: .65rem 1rem;
+  background: #fff;
+  color: #123674;
 }
-[data-sign-language-player] video {
-  display: block !important;
-  width: 100% !important;
-  visibility: visible !important;
-  opacity: 1 !important;
+.reader-contents-shortcut:focus { transform: none; }
+body > main { min-width: 0; }
+body:has(main #content) { align-items: flex-start; }
+main #content {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 68rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+  overflow-wrap: break-word;
 }
-[data-sign-language-drag-handle] {
-  touch-action: none !important;
-  -webkit-user-select: none !important;
-  user-select: none !important;
+body[nav-position="bottom"] main {
+  padding-bottom: calc(var(--dock-height, 5rem) + 1rem + env(safe-area-inset-bottom));
 }
-@media (max-width: 767.98px) {
-  [data-sign-language-player] {
-    max-width: calc(100vw - 1rem) !important;
-    max-height: calc(100dvh - 4.5rem - env(safe-area-inset-bottom)) !important;
+body:has(#sign-video-area:not(:empty)) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 30vw);
+  align-items: start;
+  align-content: start;
+}
+body:has(#sign-video-area:not(:empty)) > main { grid-area: 1 / 1; }
+#sign-video-area {
+  grid-area: 1 / 2;
+  position: sticky;
+  top: 0;
+  background: #141414;
+  color: white;
+  text-align: right;
+}
+#sign-video-area button { padding: .6rem 1rem; }
+#sign-video-area video {
+  display: block;
+  width: 100%;
+  max-height: calc(100dvh - var(--dock-height, 5rem) - 3rem);
+  object-fit: contain;
+  background: black;
+}
+main :is(input, textarea, select, img) { max-width: 100%; }
+.sort-words, .sort-groups, .pair-answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-block: .75rem;
+}
+.sort-words > *, .sort-groups > *, .pair-answers button, .pair-answers label {
+  padding: .45rem .75rem;
+  border: 1px solid #64748b;
+  border-radius: .5rem;
+}
+.pair-answers button { color: #123674; text-decoration: underline; }
+.pair-answers label:has(input:checked) { border-color: #174ab6; }
+main :is(input,select)[aria-invalid="true"] { outline: 2px solid #ad341a; }
+:where(main, #sign-video-area) :focus-visible {
+  outline: 3px solid #174ab6;
+  outline-offset: 2px;
+}
+@media (max-width: 56rem) {
+  body:has(#sign-video-area:not(:empty)) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100dvh;
   }
-  [data-sign-language-player] video {
-    max-height: calc(100dvh - 7.25rem - env(safe-area-inset-bottom)) !important;
+  #sign-video-area { grid-area: 1 / 1; position: relative; }
+  #sign-video-area video { max-height: 30dvh; }
+  body:has(#sign-video-area:not(:empty)) > main {
+    grid-area: 2 / 1;
+    overflow-y: auto;
+    min-height: 0;
+    max-height: 100%;
   }
-  [data-sign-language-drag-handle] { min-height: 44px !important; }
+}
+@media (max-width: 36rem) {
+  #content [class~="max-sm:static"] {
+    position: static;
+    inset: auto;
+    max-width: 100%;
+    transform: none;
+  }
+  #content [data-section-id="pg032_sec002"] td .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  main #content { padding-inline: .75rem; }
+  #content :where(th, td) { overflow-wrap: anywhere; }
+  #content :where(.grid > *, .flex > *) { min-width: 0; }
 }
