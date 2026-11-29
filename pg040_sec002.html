@@ -14,17 +14,16 @@
     <link href="./assets/mobile-sheet-drag.css" rel="stylesheet">
 
 
-<link rel="stylesheet" href="./assets/sign-language-video.css?v=17">
+<link rel="stylesheet" href="./assets/sign-language-video.css">
 </head>
 
 <body class="min-h-screen flex items-center justify-center">
-    <aside id="sign-video-area" aria-label="Sign-language video"></aside>
     <main class="w-full">
       <h1 class="sr-only" id="page-heading">Letter sound</h1>
       <div class="container mx-auto max-w-5xl bg-white px-20 max-lg:px-10 max-sm:px-4 pt-10 pb-12 opacity-0" id="content">
-  <section class="section mb-8" data-section-type="activity_fill_in_the_blank" data-section-id="pg040_sec002">
+  <section class="section mb-8" data-section-type="activity_multiple_choice" data-section-id="pg040_sec002">
     <div class="space-y-5 max-sm:space-y-4">
-      <span role="heading" aria-level="2" class="block text-[3.25rem] leading-none font-bold text-red-600 max-lg:text-[3rem] max-sm:text-[2.4rem]" data-id="pg040_n0025">Activity 5</span>
+      <span class="block text-[3.25rem] leading-none font-bold text-red-600 max-lg:text-[3rem] max-sm:text-[2.4rem]" data-id="pg040_n0025">Activity 5</span>
       <span class="block text-[2rem] leading-snug text-gray-800 max-lg:text-[1.8rem] max-sm:text-[1.2rem]" data-id="pg040_n0026">1. Pronounce letter sound s. Or fingerspell the letter s.</span>
       <span class="block text-[2rem] leading-snug text-gray-800 max-lg:text-[1.8rem] max-sm:text-[1.2rem]" data-id="pg040_n0027">2. Name the following pictures.</span>
 
@@ -48,7 +47,7 @@
               <div class="grid grid-cols-3 gap-x-8 gap-y-10 max-lg:gap-x-6 max-lg:gap-y-8 max-sm:grid-cols-1 max-sm:gap-y-8">
 
                 <label class="activity-option flex flex-col items-center justify-start cursor-pointer">
-                  <input type="text" data-activity-item="item-1" data-aria-id="picture-1" class="order-3 w-24 rounded border" aria-label="Name of picture a">
+                  <input type="radio" name="question-group-1" value="item-1" data-activity-item="item-1" class="sr-only" tabindex="0" aria-label="Option 1 scissors">
                   <span class="order-2 text-[2.2rem] leading-none text-gray-800 mt-2 max-sm:text-[2rem]" data-id="pg040_n0040">(a)</span>
                   <div class="order-1 flex min-h-[130px] w-full items-start justify-center max-lg:min-h-[120px] max-sm:min-h-[150px]">
                     <img data-id="pg040_im006" src="images/pg040_im006.jpg" alt="A picture of scissors." style="width:45.87%; max-width: 100%; height: auto;" class="h-auto max-w-full">
@@ -62,7 +61,7 @@
                 </label>
 
                 <label class="activity-option flex flex-col items-center justify-start cursor-pointer">
-                  <input type="text" data-activity-item="item-2" data-aria-id="picture-2" class="order-3 w-24 rounded border" aria-label="Name of picture b">
+                  <input type="radio" name="question-group-1" value="item-2" data-activity-item="item-2" class="sr-only" tabindex="0" aria-label="Option 2 snail">
                   <span class="order-2 text-[2.2rem] leading-none text-gray-800 mt-2 max-sm:text-[2rem]" data-id="pg040_n0043">(b)</span>
                   <div class="order-1 flex min-h-[130px] w-full items-start justify-center max-lg:min-h-[120px] max-sm:min-h-[150px]">
                     <img data-id="pg040_im007" src="images/pg040_im007.jpg" alt="A picture of a snail." style="width:61.17%; max-width: 100%; height: auto;" class="h-auto max-w-full">
@@ -76,7 +75,7 @@
                 </label>
 
                 <label class="activity-option flex flex-col items-center justify-start cursor-pointer">
-                  <input type="text" data-activity-item="item-3" data-aria-id="picture-3" class="order-3 w-24 rounded border" aria-label="Name of picture c">
+                  <input type="radio" name="question-group-1" value="item-3" data-activity-item="item-3" class="sr-only" tabindex="0" aria-label="Option 3 stool">
                   <span class="order-2 text-[2.2rem] leading-none text-gray-800 mt-2 max-sm:text-[2rem]" data-id="pg040_n0046">(c)</span>
                   <div class="order-1 flex min-h-[130px] w-full items-start justify-center max-lg:min-h-[120px] max-sm:min-h-[150px]">
                     <img data-id="pg040_im008" src="images/pg040_im008.jpg" alt="A picture of a stool." style="width:33.01%; max-width: 100%; height: auto;" class="h-auto max-w-full">
@@ -90,7 +89,7 @@
                 </label>
 
                 <label class="activity-option flex flex-col items-center justify-start cursor-pointer">
-                  <input type="text" data-activity-item="item-4" data-aria-id="picture-4" class="order-3 w-24 rounded border" aria-label="Name of picture d">
+                  <input type="radio" name="question-group-1" value="item-4" data-activity-item="item-4" class="sr-only" tabindex="0" aria-label="Option 4 stone">
                   <span class="order-2 text-[2.2rem] leading-none text-gray-800 mt-2 max-sm:text-[2rem]" data-id="pg040_n0049">(d)</span>
                   <div class="order-1 flex min-h-[130px] w-full items-start justify-center max-lg:min-h-[120px] max-sm:min-h-[150px]">
                     <img data-id="pg040_im005" src="images/pg040_im005.jpg" alt="A picture of a sponge." style="width:47.57%; max-width: 100%; height: auto;" class="h-auto max-w-full">
@@ -104,7 +103,7 @@
                 </label>
 
                 <label class="activity-option flex flex-col items-center justify-start cursor-pointer">
-                  <input type="text" data-activity-item="item-5" data-aria-id="picture-5" class="order-3 w-24 rounded border" aria-label="Name of picture e">
+                  <input type="radio" name="question-group-1" value="item-5" data-activity-item="item-5" class="sr-only" tabindex="0" aria-label="Option 5 snake">
                   <span class="order-2 text-[2.2rem] leading-none text-gray-800 mt-2 max-sm:text-[2rem]" data-id="pg040_n0052">(e)</span>
                   <div class="order-1 flex min-h-[130px] w-full items-start justify-center max-lg:min-h-[120px] max-sm:min-h-[150px]">
                     <img data-id="pg040_im003" src="images/pg040_im003.jpg" alt="A picture of a snake." style="width:82.77%; max-width: 100%; height: auto;" class="h-auto max-w-full">
@@ -118,7 +117,7 @@
                 </label>
 
                 <label class="activity-option flex flex-col items-center justify-start cursor-pointer">
-                  <input type="text" data-activity-item="item-6" data-aria-id="picture-6" class="order-3 w-24 rounded border" aria-label="Name of picture f">
+                  <input type="radio" name="question-group-1" value="item-6" data-activity-item="item-6" class="sr-only" tabindex="0" aria-label="Option 6 spoon">
                   <span class="order-2 text-[2.2rem] leading-none text-gray-800 mt-2 max-sm:text-[2rem]" data-id="pg040_n0055">(f)</span>
                   <div class="order-1 flex min-h-[130px] w-full items-start justify-center max-lg:min-h-[120px] max-sm:min-h-[150px]">
                     <img data-id="pg040_im004" src="images/pg040_im004.jpg" alt="A picture of a spoon." style="width:25%; max-width: 100%; height: auto;" class="h-auto max-w-full">
@@ -132,7 +131,7 @@
                 </label>
 
                 <label class="activity-option flex flex-col items-center justify-start cursor-pointer">
-                  <input type="text" data-activity-item="item-7" data-aria-id="picture-7" class="order-3 w-24 rounded border" aria-label="Name of picture g">
+                  <input type="radio" name="question-group-1" value="item-7" data-activity-item="item-7" class="sr-only" tabindex="0" aria-label="Option 7 spider">
                   <span class="order-2 text-[2.2rem] leading-none text-gray-800 mt-2 max-sm:text-[2rem]" data-id="pg040_n0058">(g)</span>
                   <div class="order-1 flex min-h-[130px] w-full items-start justify-center max-lg:min-h-[120px] max-sm:min-h-[150px]">
                     <img data-id="pg040_im001" src="images/pg040_im001.jpg" alt="A picture of a spider." style="width:67.72%; max-width: 100%; height: auto;" class="h-auto max-w-full">
@@ -146,7 +145,7 @@
                 </label>
 
                 <label class="activity-option flex flex-col items-center justify-start cursor-pointer">
-                  <input type="text" data-activity-item="item-8" data-aria-id="picture-8" class="order-3 w-24 rounded border" aria-label="Name of picture h">
+                  <input type="radio" name="question-group-1" value="item-8" data-activity-item="item-8" class="sr-only" tabindex="0" aria-label="Option 8 slipper">
                   <span class="order-2 text-[2.2rem] leading-none text-gray-800 mt-2 max-sm:text-[2rem]" data-id="pg040_n0061">(h)</span>
                   <div class="order-1 flex min-h-[130px] w-full items-start justify-center max-lg:min-h-[120px] max-sm:min-h-[150px]">
                     <img data-id="pg040_im009" src="images/pg040_im009.png" alt="A picture of a slipper." style="width:29.85%; max-width: 100%; height: auto;" class="h-auto max-w-full">
@@ -160,7 +159,7 @@
                 </label>
 
                 <label class="activity-option flex flex-col items-center justify-start cursor-pointer">
-                  <input type="text" data-activity-item="item-9" data-aria-id="picture-9" class="order-3 w-24 rounded border" aria-label="Name of picture i">
+                  <input type="radio" name="question-group-1" value="item-9" data-activity-item="item-9" class="sr-only" tabindex="0" aria-label="Option 9 spade">
                   <span class="order-2 text-[2.2rem] leading-none text-gray-800 mt-2 max-sm:text-[2rem]" data-id="pg040_n0064">(i)</span>
                   <div class="order-1 flex min-h-[130px] w-full items-start justify-center max-lg:min-h-[120px] max-sm:min-h-[150px]">
                     <img data-id="pg040_im002" src="images/pg040_im002.jpg" alt="A picture of a spade." style="width:100%; max-width: 100%; height: auto;" class="h-auto max-w-full">
@@ -185,17 +184,17 @@
     </main>
 
     <script type="text/javascript">
-        window.correctAnswers = {"item-1": "scissors", "item-2": "snail", "item-3": "stool", "item-4": "sponge", "item-5": "snake", "item-6": "spoon", "item-7": "spider", "item-8": "slipper", "item-9": "spade"};
+        window.correctAnswers = JSON.parse('{"item-1":true,"item-2":true,"item-3":true,"item-4":true,"item-5":true,"item-6":true,"item-7":true,"item-8":true,"item-9":true}');
     </script>
     <div class="relative z-50" id="interface-container"></div>
     <div class="relative z-50" id="nav-container"></div>
-    <script src="./assets/offline-preloader.js?v=17"></script>
+    <script src="./assets/offline-preloader.js?v=16"></script>
     <script src="./assets/scorm.js"></script>
 
 
 <script src="./assets/media-playback-independence.js"></script>
-<script src="./assets/base.bundle.local.js?v=17"></script>
-<script src="./assets/sign-language-video.js?v=17"></script>
+<script src="./assets/base.bundle.local.js?v=16"></script>
+<script src="./assets/sign-language-video.js"></script>
 
 
 <script src="./assets/mobile-sheet-drag.js"></script>

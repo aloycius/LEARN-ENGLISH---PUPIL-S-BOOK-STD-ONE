@@ -14,11 +14,10 @@
     <link href="./assets/mobile-sheet-drag.css" rel="stylesheet">
 
 
-<link rel="stylesheet" href="./assets/sign-language-video.css?v=17">
+<link rel="stylesheet" href="./assets/sign-language-video.css">
 </head>
 
 <body class="min-h-screen flex items-center justify-center">
-    <aside id="sign-video-area" aria-label="Sign-language video"></aside>
     <main class="w-full">
       <div id="content" class="mx-auto max-w-5xl bg-white px-12 pb-10 pt-8 opacity-0 max-lg:px-8 max-sm:px-4">
         <section class="mx-auto bg-white" data-section-type="activity_other" data-section-id="pg023_sec001">
@@ -38,8 +37,8 @@
             <table class="w-full border-collapse" style="table-layout: fixed; border: 1px solid #2497d4;">
               <thead>
                 <tr style="background: #c5e2f2;">
-                  <th scope="col" class="px-5 py-2 text-center text-[2rem] font-bold italic text-stone-900 max-sm:text-[1.35rem]" style="border: 1px solid #2497d4;" data-id="pg023_n0012">Parts of the body</th>
-                  <th scope="col" class="px-5 py-2 text-center text-[2rem] font-bold italic text-stone-900 max-sm:text-[1.35rem]" style="border: 1px solid #2497d4;" data-id="pg023_n0014">Uses</th>
+                  <th class="px-5 py-2 text-center text-[2rem] font-bold italic text-stone-900 max-sm:text-[1.35rem]" style="border: 1px solid #2497d4;" data-id="pg023_n0012">Parts of the body</th>
+                  <th class="px-5 py-2 text-center text-[2rem] font-bold italic text-stone-900 max-sm:text-[1.35rem]" style="border: 1px solid #2497d4;" data-id="pg023_n0014">Uses</th>
                 </tr>
               </thead>
               <tbody>
@@ -148,73 +147,18 @@
               </tbody>
             </table>
           </div>
-          <form id="body-part-matches" class="mt-6">
-            <fieldset>
-              <legend>Choose a body part for each picture.</legend>
-              <div class="grid gap-3 sm:grid-cols-2" id="match-choices"></div>
-            </fieldset>
-            <button type="submit" class="mt-4 rounded-lg border px-4 py-2">Submit</button>
-            <p role="status" id="match-result"></p>
-            <details hidden>
-              <summary>Show answers</summary>
-              <p>(a) mouth, (b) legs, (c) ears or mouth, (d) hands, (e) eyes, (f) ears, (g) hands, (h) legs, (i) mouth, (j) nose.</p>
-            </details>
-          </form>
-          <script>
-            (() => {
-              const form = document.getElementById("body-part-matches");
-              const choices = document.getElementById("match-choices");
-              const feedback = document.getElementById("match-result");
-              const parts = ["eyes", "hands", "ears", "nose", "legs", "mouth"];
-              const matches = [
-                ["a", "Eating", ["mouth"]], ["b", "Running", ["legs"]],
-                ["c", "Using a phone", ["ears", "mouth"]], ["d", "Carrying a bucket", ["hands"]],
-                ["e", "Reading", ["eyes"]], ["f", "Listening", ["ears"]],
-                ["g", "Carrying containers", ["hands"]], ["h", "Walking", ["legs"]],
-                ["i", "Drinking", ["mouth"]], ["j", "Smelling a flower", ["nose"]]
-              ];
-              const inputs = matches.map(([letter, action]) => {
-                const label = document.createElement("label");
-                label.textContent = "(" + letter + ") " + action + " ";
-                const select = document.createElement("select");
-                select.add(new Option("Choose", ""));
-                parts.forEach(part => select.add(new Option(part, part)));
-                label.append(select);
-                choices.append(label);
-                return select;
-              });
-              form.addEventListener("change", event => {
-                event.target.removeAttribute("aria-invalid");
-                feedback.textContent = "";
-              });
-              form.addEventListener("submit", event => {
-                event.preventDefault();
-                const retry = [];
-                inputs.forEach((input, index) => {
-                  const [letter, , answers] = matches[index];
-                  const correct = answers.includes(input.value);
-                  input.setAttribute("aria-invalid", String(!correct));
-                  if (!correct) retry.push(letter);
-                });
-                feedback.textContent = retry.length
-                  ? "Look at the pictures again. Try " + retry.join(", ") + "."
-                  : "Well done! You matched all the pictures.";
-                form.querySelector("details").hidden = false;
-              });
-            })();
-          </script>
         </section>
       </div>
     </main>
     <div class="relative z-50" id="interface-container"></div>
     <div class="relative z-50" id="nav-container"></div>
-    <script src="./assets/offline-preloader.js?v=17"></script>
+    <script src="./assets/offline-preloader.js?v=16"></script>
     <script src="./assets/scorm.js"></script>
 
 
 <script src="./assets/media-playback-independence.js"></script>
-<script src="./assets/base.bundle.local.js?v=17"></script>
-<script src="./assets/sign-language-video.js?v=17"></script>
+<script src="./assets/base.bundle.local.js?v=16"></script>
+<script src="./assets/sign-language-video.js"></script>
 
 
 <script src="./assets/mobile-sheet-drag.js"></script>

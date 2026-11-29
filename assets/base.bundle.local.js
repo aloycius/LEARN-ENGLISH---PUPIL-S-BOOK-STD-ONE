@@ -39693,26 +39693,157 @@ function useAtomValueWithDelay<Value>(
     const slMode = useAtomValue(signLanguageModeAtom);
     const setSlMode = useSetAtom(signLanguageModeAtom);
     const videoFilename = useAtomValue(currentPageSignLanguageVideoAtom);
-    const lang = useAtomValue(currentLanguageAtom);
+    const activeMedia = useAtomValue(activeMediaAtom);
     const setActiveMedia = useSetAtom(activeMediaAtom);
+    const lang = useAtomValue(currentLanguageAtom);
+    const isMobile = useIsMobile();
     const { t } = useTranslation();
-    const dock = document.getElementById("sign-video-area");
-    if (!features.signLanguage || !slMode || !videoFilename || !dock) return null;
-    const src = `./content/i18n/${lang}/video/${videoFilename}?v=${encodeURIComponent(appConfig.bundleVersion || "")}`;
-    return ReactDOM.createPortal((0, import_jsx_runtime29.jsxs)("div", {
-      "data-sign-language-player": "",
-      children: [
-        (0, import_jsx_runtime29.jsx)("button", {
-          type: "button", "aria-label": "Close sign-language video",
-          onClick: () => setSlMode(false), children: t("close") || "Close"
-        }),
-        (0, import_jsx_runtime29.jsx)("video", {
-          src, controls: true, playsInline: true, muted: true, autoPlay: true,
-          preload: "metadata", "aria-label": "Tanzanian Sign Language",
-          onPlay: () => setActiveMedia("sign-language")
-        }, src)
-      ]
-    }), dock);
+    const containerRef = (0, import_react14.useRef)(null);
+    const videoRef = (0, import_react14.useRef)(null);
+    const dragOffsetRef = (0, import_react14.useRef)(null);
+    const [position, setPosition] = useAtom(slVideoPositionAtom);
+    const [isDragging, setIsDragging] = (0, import_react14.useState)(false);
+    const [aspectRatio, setAspectRatio] = (0, import_react14.useState)(null);
+    const videoVersion = appConfig.bundleVersion ? `?v=${encodeURIComponent(appConfig.bundleVersion)}` : "";
+    const src = features.signLanguage && slMode && videoFilename !== null ? `./content/i18n/${lang}/video/${videoFilename}${videoVersion}` : null;
+    (0, import_react14.useEffect)(() => {
+      setAspectRatio(null);
+    }, [src]);
+    (0, import_react14.useEffect)(() => {
+      if (activeMedia !== "tts") return;
+      videoRef.current?.pause();
+    }, [activeMedia]);
+    if (src === null) return null;
+    const positioned = position !== null;
+    const baseWidth = 320;
+    const videoHeight = aspectRatio ? Math.round(baseWidth / aspectRatio) : Math.round(baseWidth * (3 / 5));
+    const handleHeight = isMobile ? 44 : 24;
+    const containerHeight = videoHeight + handleHeight;
+    const clamp3 = (next) => {
+      const el = containerRef.current;
+      const w = el?.offsetWidth ?? baseWidth;
+      const h = el?.offsetHeight ?? containerHeight;
+      return {
+        x: Math.max(0, Math.min(next.x, window.innerWidth - w)),
+        y: Math.max(0, Math.min(next.y, window.innerHeight - h))
+      };
+    };
+    const onPointerDown = (e) => {
+      const el = containerRef.current;
+      if (!el) return;
+      e.preventDefault();
+      const rect = el.getBoundingClientRect();
+      dragOffsetRef.current = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+      e.currentTarget.setPointerCapture(e.pointerId);
+      setIsDragging(true);
+    };
+    const onPointerMove = (e) => {
+      const el = containerRef.current;
+      const offset4 = dragOffsetRef.current;
+      if (!el || !offset4) return;
+      const next = clamp3({ x: e.clientX - offset4.x, y: e.clientY - offset4.y });
+      el.style.left = `${next.x}px`;
+      el.style.top = `${next.y}px`;
+      el.style.right = "auto";
+      el.style.bottom = "auto";
+    };
+    const onPointerUp = (e) => {
+      const el = containerRef.current;
+      const offset4 = dragOffsetRef.current;
+      if (!el || !offset4) return;
+      const next = clamp3({ x: e.clientX - offset4.x, y: e.clientY - offset4.y });
+      dragOffsetRef.current = null;
+      setPosition(next);
+      setIsDragging(false);
+    };
+    const style = positioned ? {
+      left: position.x,
+      top: position.y,
+      right: "auto",
+      bottom: "auto",
+      height: containerHeight
+    } : { height: containerHeight };
+    return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(
+      "div",
+      {
+        ref: containerRef,
+        style,
+        className: cn(
+          "fixed w-80 max-w-[calc(100vw-2rem)]",
+          "bg-black rounded-lg shadow-lg overflow-hidden z-[49]",
+          "transition-shadow",
+          isDragging && "shadow-2xl ring-2 ring-primary",
+          !positioned && "bottom-20 right-4"
+        ),
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
+            "div",
+            {
+              role: "button",
+              "aria-label": t("sign-language-drag-handle") || "Drag sign language video",
+              tabIndex: 0,
+              onPointerDown,
+              onPointerMove,
+              onPointerUp,
+              onPointerCancel: onPointerUp,
+              style: { height: handleHeight, touchAction: "none" },
+              className: cn(
+                "w-full flex items-center justify-center gap-2",
+                "bg-black/80 text-white/70 hover:text-white",
+                "cursor-grab select-none touch-none",
+                isDragging ? "cursor-grabbing" : "active:cursor-grabbing"
+              ),
+              children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
+                "span",
+                {
+                  "aria-hidden": true,
+                  className: cn(
+                    "rounded-full bg-white/60",
+                    isMobile ? "h-1.5 w-12" : "h-1 w-8"
+                  )
+                }
+              )
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
+            "button",
+            {
+              type: "button",
+              "aria-label": t("close") || "Close",
+              onPointerDown: (e) => e.stopPropagation(),
+              onClick: () => {
+                videoRef.current?.pause();
+                setSlMode(false);
+              },
+              className: "absolute right-1.5 top-1.5 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-black/70 text-white/80 transition-colors hover:bg-black/90 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(X, { className: "h-4 w-4" })
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
+            "video",
+            {
+              ref: videoRef,
+              src,
+              autoPlay: true,
+              muted: true,
+              preload: "auto",
+              playsInline: true,
+              controls: true,
+              onLoadedMetadata: (e) => {
+                const v2 = e.currentTarget;
+                if (v2.videoWidth && v2.videoHeight) {
+                  setAspectRatio(v2.videoWidth / v2.videoHeight);
+                }
+              },
+              onPlay: () => setActiveMedia("sign-language"),
+              style: { height: videoHeight },
+              className: "w-full object-contain bg-black"
+            },
+            src
+          )
+        ]
+      }
+    );
   }
 
   // src/features/admin/components/AdminPopup.tsx
@@ -39735,23 +39866,22 @@ function useAtomValueWithDelay<Value>(
   // src/features/glossary/lib/highlight.ts
   var HIGHLIGHT_CLASS = "glossary-term";
   var HIGHLIGHT_TAILWIND = "glossary-term bg-emerald-100/80 text-emerald-800 rounded cursor-pointer";
-  var SKIP_PARENT_SELECTOR = "h1, h2, h3, h4, h5, h6, script, style, a, button, label, select, textarea, [aria-hidden=true], .glossary-term, .glossary-popup, .activity-text, [data-activity-item]";
+  var SKIP_PARENT_SELECTOR = "h1, h2, h3, h4, h5, h6, script, style, .glossary-term, .glossary-popup, .activity-text, [data-activity-item]";
   function escapeRegExp(s) {
     return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   }
   function buildTermDescriptors(data) {
-    const owners = new Map();
-    for (const [key, value] of Object.entries(data)) {
-      for (const form of [key, ...value.variations ?? []]) {
-        const word = form.toLowerCase();
-        if (Object.hasOwn(data, word)) owners.set(word, word);
-        else if (!owners.has(word)) owners.set(word, key);
-        else if (owners.get(word) !== key) owners.set(word, null);
-      }
-    }
     const items = [];
-    for (const [text, termKey] of owners) {
-      if (termKey) items.push({ text, termKey, baseForm: termKey });
+    for (const [key, value] of Object.entries(data)) {
+      const baseForm = key.toLowerCase().replace(/[es]?s$/, "");
+      items.push({ text: key, termKey: key, baseForm });
+      for (const v2 of value.variations ?? []) {
+        items.push({
+          text: v2,
+          termKey: key,
+          baseForm: v2.toLowerCase().replace(/[es]?s$/, "")
+        });
+      }
     }
     items.sort((a, b) => b.text.length - a.text.length);
     return items;
@@ -39923,7 +40053,6 @@ function useAtomValueWithDelay<Value>(
     const setSelected = useSetAtom(selectedGlossaryTermAtom);
     const [activeKey, setActiveKey] = (0, import_react16.useState)(null);
     const anchorRectRef = (0, import_react16.useRef)(null);
-    const triggerRef = (0, import_react16.useRef)(null);
     const [, setRectTick] = (0, import_react16.useState)(0);
     const refreshAnchor = (0, import_react16.useCallback)(() => setRectTick((n) => n + 1), []);
     const virtualRef = (0, import_react16.useRef)({
@@ -39933,7 +40062,6 @@ function useAtomValueWithDelay<Value>(
     const closePopover = (0, import_react16.useCallback)(() => {
       setActiveKey(null);
       anchorRectRef.current = null;
-      triggerRef.current?.focus({ preventScroll: true });
     }, []);
     (0, import_react16.useEffect)(() => {
       if (!enabled) return;
@@ -39945,29 +40073,20 @@ function useAtomValueWithDelay<Value>(
         event.preventDefault();
         const key = span.getAttribute("data-glossary-key");
         if (!key || !data[key]) return;
-        triggerRef.current = span;
         anchorRectRef.current = span.getBoundingClientRect();
         setActiveKey(key);
         refreshAnchor();
       };
       document.addEventListener("click", handler);
-      const onKey = (event) => {
-        if ((event.key === "Enter" || event.key === " ") && event.target.matches(".glossary-term")) {
-          event.preventDefault();
-          event.target.click();
-        }
-      };
-      document.addEventListener("keydown", onKey);
-      return () => {
-        document.removeEventListener("click", handler);
-        document.removeEventListener("keydown", onKey);
-      };
+      return () => document.removeEventListener("click", handler);
     }, [enabled, data, refreshAnchor]);
     (0, import_react16.useEffect)(() => {
       if (!open || !activeKey) return;
       const update2 = () => {
-        const span = triggerRef.current;
-        if (!span?.isConnected) {
+        const span = document.querySelector(
+          `.glossary-term[data-glossary-key="${CSS.escape(activeKey)}"]`
+        );
+        if (!span) {
           closePopover();
           return;
         }
@@ -39994,15 +40113,10 @@ function useAtomValueWithDelay<Value>(
         side: "top",
         align: "center",
         anchor: () => virtualRef.current,
-        finalFocus: () => triggerRef.current,
         className: "w-80",
         role: "dialog",
         "aria-label": `Definition for ${entry.word}`,
         children: [
-          (0, import_jsx_runtime32.jsx)("button", {
-            type: "button", onClick: closePopover, className: "self-end px-2 py-1",
-            "aria-label": "Close definition", children: t("close") || "Close"
-          }),
           (() => {
             const imageBelowText = Boolean(entry.image) && entry.word.length > 16;
             return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
@@ -43507,7 +43621,6 @@ function useAtomValueWithDelay<Value>(
     const elements = Array.from(content.querySelectorAll("[data-id]"));
     const items = [];
     for (const el of elements) {
-      if (el.closest('[aria-hidden="true"], [hidden]') || el.matches('img[alt=""]')) continue;
       const id = el.getAttribute("data-id");
       if (!id) continue;
       const audio = resolvePlayableAudio(el, id, audioFiles, translations, easyReadMode);
@@ -43565,7 +43678,7 @@ function useAtomValueWithDelay<Value>(
         teardownActive();
         const text = item.el.textContent ?? "";
         const precise = timecodeMap[item.id];
-        const useWord = wordHighlightModeRef.current && precise?.length && elementSupportsWordHighlight(item.el);
+        const useWord = wordHighlightModeRef.current && elementSupportsWordHighlight(item.el) && !(item.useBlockWhenMissingTimecodes && !precise);
         if (useWord) {
           wrapWordsForElement(item.el, text);
           const timestamps = resolveWordTimestamps(
@@ -43595,7 +43708,7 @@ function useAtomValueWithDelay<Value>(
       audio.load();
     }, [teardownActive]);
     const playAtIndex = (0, import_react21.useCallback)(
-      (index2, singleClip = false) => {
+      (index2) => {
         hasAutoStartedRef.current = true;
         const session = ++playSessionRef.current;
         if (index2 < 0 || index2 >= items.length) {
@@ -43635,7 +43748,7 @@ function useAtomValueWithDelay<Value>(
         audio.onended = () => {
           teardownActive();
           const next = index2 + 1;
-          if (!singleClip && next < items.length) {
+          if (next < items.length) {
             playAtIndex(next);
           } else {
             setIsPlaying(false);
@@ -43672,16 +43785,6 @@ function useAtomValueWithDelay<Value>(
         timecodeMap
       ]
     );
-    (0, import_react21.useEffect)(() => {
-      const replay = event => {
-        const button = event.target.closest?.("[data-replay-clip]");
-        if (!button) return;
-        const index = items.findIndex(item => item.el.dataset.id === button.dataset.replayClip);
-        if (index >= 0) playAtIndex(index, true);
-      };
-      document.addEventListener("click", replay);
-      return () => document.removeEventListener("click", replay);
-    }, [items, playAtIndex]);
     const pause = (0, import_react21.useCallback)(() => {
       const audio = audioRef.current;
       if (!audio || audio.paused) return;
@@ -43786,7 +43889,6 @@ function useAtomValueWithDelay<Value>(
     return {
       isPlaying,
       hasItems: items.length > 0,
-      replay: () => playAtIndex(currentIndex),
       play,
       pause,
       togglePlayPause,
@@ -49159,7 +49261,7 @@ function useAtomValueWithDelay<Value>(
   var import_jsx_runtime75 = __toESM(require_jsx_runtime(), 1);
   function AudioContent() {
     const { t } = useTranslation();
-    const { isPlaying, hasItems, togglePlayPause, playNext, playPrevious, replay, stop } = useAudioPlayerContext();
+    const { isPlaying, hasItems, togglePlayPause, playNext, playPrevious, stop } = useAudioPlayerContext();
     const setReadAloud = useSetAtom(readAloudModeAtom);
     const setPlayBarVisible = useSetAtom(playBarVisibleAtom);
     const setDockMenuValue = useSetAtom(dockMenuValueAtom);
@@ -49205,15 +49307,6 @@ function useAtomValueWithDelay<Value>(
             }
           ),
           /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(
-            RoundButton,
-            {
-              label: "Hear this part again",
-              onClick: replay,
-              disabled: !hasItems,
-              children: "↺"
-            }
-          ),
-          (0, import_jsx_runtime75.jsx)(
             RoundButton,
             {
               label: t("next-audio") || "Next audio",
@@ -52264,7 +52357,6 @@ function useAtomValueWithDelay<Value>(
   // src/features/navigation/lib/typing-target.ts
   function isTypingTarget(target) {
     if (!(target instanceof HTMLElement)) return false;
-    if (target.closest("video, audio, [role=slider], [role=radio], [role=checkbox]")) return true;
     const tag = target.tagName;
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return true;
     if (target.isContentEditable) return true;
@@ -53000,7 +53092,7 @@ function useAtomValueWithDelay<Value>(
           toastId: id,
           tone: "warning",
           emoji: "\u270D\uFE0F",
-          message: parts.join(" \xB7 ") + ". Look again and try once more.",
+          message: parts.join(" \xB7 "),
           closeLabel
         }
       ),
@@ -55447,7 +55539,6 @@ ${OPTION_BASE} [${MARK_ATTR}="incorrect"] {
   function applyValidationMark(section, itemId, verdict) {
     const radios = getRadiosForItem(section, itemId);
     radios.forEach((radio) => {
-      radio.setAttribute("aria-invalid", String(radio.checked && verdict === "incorrect"));
       const mark = radio.closest("label")?.querySelector(".validation-mark");
       if (!mark) return;
       if (!radio.checked) {
@@ -55461,7 +55552,6 @@ ${OPTION_BASE} [${MARK_ATTR}="incorrect"] {
   }
   function clearValidationMarksForItem(section, itemId) {
     getRadiosForItem(section, itemId).forEach((radio) => {
-      radio.removeAttribute("aria-invalid");
       const mark = radio.closest("label")?.querySelector(".validation-mark");
       if (!mark) return;
       mark.classList.add("hidden");
